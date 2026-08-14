@@ -1,0 +1,353 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Present Simple vs Present Continuous - Secure Check</title>
+<style>
+:root{--bg:#f7f3ff;--card:#fff;--ink:#262238;--muted:#716b82;--p:#6f3bc2;--p2:#9366d9;--line:#ded5ef;--ok:#137a47;--bad:#b63232;--warn:#8b6200}
+*{box-sizing:border-box} html,body{margin:0;min-height:100%;font-family:Segoe UI,Arial,sans-serif;background:linear-gradient(135deg,#f0e7ff,#fbf9ff);color:var(--ink);user-select:none}
+.wrap{width:min(980px,94vw);margin:auto;padding:28px 0 44px}
+.top{display:flex;justify-content:space-between;gap:14px;align-items:center;margin-bottom:18px}
+.brand{font-size:24px;font-weight:800} .badge{background:#fff;border:1px solid var(--line);padding:9px 13px;border-radius:999px;color:var(--muted);font-weight:700}
+.panel{background:rgba(255,255,255,.97);border:1px solid var(--line);border-radius:24px;box-shadow:0 18px 50px rgba(80,50,120,.13)}
+.hero{padding:38px;display:grid;grid-template-columns:1.35fr .65fr;gap:28px;align-items:center}
+.hero h1{font-size:48px;line-height:1.02;margin:0 0 14px} .hero p{font-size:19px;line-height:1.5;color:var(--muted)}
+.rule{padding:12px 14px;border:1px solid var(--line);border-radius:14px;background:#faf8ff;margin:10px 0;font-size:16px} .rule b{color:var(--p)}
+.visual{background:linear-gradient(145deg,var(--p),var(--p2));color:#fff;border-radius:20px;padding:24px;min-height:270px;display:flex;flex-direction:column;justify-content:center;text-align:center}
+.visual .emoji{font-size:56px} .visual .ex{margin-top:12px;background:rgba(255,255,255,.15);padding:12px;border-radius:13px;font-weight:700}
+button{border:none;border-radius:14px;padding:14px 20px;font:inherit;font-weight:800;cursor:pointer} .primary{background:linear-gradient(135deg,var(--p),var(--p2));color:#fff} .secondary{background:#f0e9fb;color:var(--p)}
+#quiz,#result{display:none} .progressbox{background:#fff;border:1px solid var(--line);border-radius:18px;padding:14px 16px;margin-bottom:14px}
+.track{height:10px;background:#eee8f7;border-radius:999px;overflow:hidden} .bar{height:100%;background:linear-gradient(90deg,var(--p),var(--p2));width:0;transition:.2s}
+.meta{display:flex;justify-content:space-between;margin-top:8px;color:var(--muted);font-weight:700;font-size:14px}
+.card{padding:36px} .cat{display:inline-block;background:#ebdefd;color:var(--p);padding:8px 12px;border-radius:999px;font-size:13px;font-weight:900;text-transform:uppercase}
+.q{font-size:30px;font-weight:850;line-height:1.25;margin:18px 0 8px} .ctx{font-size:18px;line-height:1.45;color:var(--muted);margin-bottom:20px}
+.options{display:grid;grid-template-columns:1fr 1fr;gap:12px} .opt{width:100%;text-align:left;background:#fff;border:2px solid var(--line);padding:16px 18px;border-radius:15px;font-size:17px;color:var(--ink);min-height:74px}
+.opt:hover,.opt.sel{border-color:var(--p);background:#f8f3ff}
+.feedback{display:none;margin-top:18px;padding:14px;border-radius:13px;font-weight:800} .feedback.ok{display:block;background:#e8f7ef;color:var(--ok)} .feedback.bad{display:block;background:#fdecec;color:var(--bad)}
+.actions{display:flex;justify-content:flex-end;gap:10px;margin-top:18px}
+.result{padding:38px;text-align:center} .score{width:150px;height:150px;border-radius:50%;border:12px solid #e8dcff;margin:0 auto 18px;display:grid;place-items:center}
+.score strong{font-size:40px;color:var(--p)} .score small{display:block;color:var(--muted);font-weight:800} .breakdown{display:grid;grid-template-columns:repeat(2,1fr);gap:12px;text-align:left;margin:22px 0}
+.stat{background:#faf8ff;border:1px solid var(--line);border-radius:15px;padding:15px} .stat span{color:var(--muted)}
+.security-note{margin-top:16px;color:var(--muted);font-size:13px}
+.overlay{position:fixed;inset:0;background:rgba(20,14,30,.96);display:none;z-index:99999;align-items:center;justify-content:center;padding:20px}
+.lockbox{width:min(520px,92vw);background:#fff;border-radius:22px;padding:28px;text-align:center;box-shadow:0 24px 80px rgba(0,0,0,.3)}
+.lockbox h2{margin:0 0 10px;color:#9b2d2d} .lockbox p{color:var(--muted);line-height:1.45} .lockbox input{width:100%;padding:14px 16px;border:2px solid var(--line);border-radius:12px;font-size:20px;text-align:center;margin:12px 0}
+.lock-reason{background:#fff5f5;color:#9b2d2d;border-radius:12px;padding:10px 12px;font-weight:700;margin-top:10px}
+@media(max-width:740px){.hero{grid-template-columns:1fr}.hero h1{font-size:38px}.breakdown,.options{grid-template-columns:1fr}.top{align-items:flex-start;flex-direction:column}.card,.hero,.result{padding:24px}}
+@media print{body{display:none!important}}
+
+.capture-watermark{
+  position:fixed; inset:0; z-index:9990; pointer-events:none; overflow:hidden;
+  display:none;
+}
+.capture-watermark .wm-grid{
+  position:absolute; inset:-20%;
+  display:grid; grid-template-columns:repeat(4,1fr); gap:80px 30px;
+  transform:rotate(-24deg);
+  opacity:.075;
+}
+.capture-watermark .wm-grid span{
+  font-size:22px; font-weight:900; color:#5e2aa6; white-space:nowrap; text-align:center;
+}
+body.exam-running .capture-watermark{display:block}
+body.security-obscure .wrap{filter:blur(18px)!important}
+body.security-obscure::after{
+  content:"SCREEN CAPTURE / WINDOW SWITCH DETECTED";
+  position:fixed; inset:0; z-index:9998; display:grid; place-items:center;
+  background:rgba(18,12,28,.96); color:#fff; font-weight:900;
+  font-size:clamp(22px,4vw,42px); text-align:center; padding:30px;
+}
+
+</style>
+</head>
+<body ondragstart="return false">
+
+<div class="capture-watermark" aria-hidden="true">
+  <div class="wm-grid">
+    <span>SECURE EVALUATION</span><span>NO SCREENSHOTS</span><span>SECURE EVALUATION</span><span>NO COPYING</span>
+    <span>NO COPYING</span><span>SECURE EVALUATION</span><span>NO SCREENSHOTS</span><span>SECURE EVALUATION</span>
+    <span>SECURE EVALUATION</span><span>NO COPYING</span><span>SECURE EVALUATION</span><span>NO SCREENSHOTS</span>
+    <span>NO SCREENSHOTS</span><span>SECURE EVALUATION</span><span>NO COPYING</span><span>SECURE EVALUATION</span>
+  </div>
+</div>
+
+<div class="wrap">
+  <div class="top"><div class="brand">Present Simple & Present Continuous</div><div class="badge">30-question secure check</div></div>
+
+  <section id="start" class="panel hero">
+    <div>
+      <h1>Can you choose the right tense?</h1>
+      <p>Read each situation carefully. Then choose the answer that best matches the meaning and the grammar. There are 30 questions in each attempt.</p>
+      <div class="rule">🔁 <b>Present Simple:</b> routines, habits, facts and personal information.</div>
+      <div class="rule">⚡ <b>Present Continuous:</b> actions happening now or around now.</div>
+      <div class="rule">🎲 <b>Randomized:</b> questions and answer choices change order every attempt.</div>
+      <div class="rule">🔒 <b>Secure mode:</b> leaving the tab, copying, opening the context menu, or using blocked shortcuts can lock the test.</div>
+      <button class="primary" onclick="startQuiz()">Start Evaluation</button>
+      <div class="security-note">Once the evaluation starts, stay on this page until you finish. Copying, printing, blocked shortcuts, focus loss and detectable screenshot attempts can lock the evaluation.</div>
+    </div>
+    <div class="visual">
+      <div class="emoji">🧠</div>
+      <div><b>Meaning first.</b></div>
+      <div class="ex">I work every day.</div>
+      <div class="ex">I am working now.</div>
+    </div>
+  </section>
+
+  <section id="quiz">
+    <div class="progressbox">
+      <div class="track"><div class="bar" id="bar"></div></div>
+      <div class="meta"><span id="counter"></span><span id="live"></span></div>
+    </div>
+    <div class="panel card">
+      <div id="cat" class="cat"></div>
+      <div id="q" class="q"></div>
+      <div id="ctx" class="ctx"></div>
+      <div id="opts" class="options"></div>
+      <div id="feedback" class="feedback"></div>
+      <div class="actions">
+  <button id="check" class="primary" onclick="checkAnswer()" disabled>Check</button>
+  <button id="next" class="secondary" onclick="nextQuestion()" style="display:none">Next</button>
+</div>
+    </div>
+  </section>
+
+  <section id="result" class="panel result">
+    <div class="score"><div><strong id="pct">0%</strong><small id="grade">0.0 / 5.0</small></div></div>
+    <h2 id="title"></h2><p id="msg"></p>
+    <div id="breakdown" class="breakdown"></div>
+    <button class="primary" onclick="startQuiz()">Try Again</button>
+  </section>
+</div>
+
+<div id="overlay" class="overlay">
+  <div class="lockbox">
+    <h2>Evaluation locked</h2>
+    <p>A security event was detected. The current question has been counted as incorrect.</p>
+    <div id="lockReason" class="lock-reason"></div>
+    <input id="unlockCode" type="password" inputmode="numeric" placeholder="Teacher code">
+    <button class="primary" onclick="unlockExam()">Unlock</button>
+  </div>
+</div>
+
+<script>
+const bank = [{"cat": "Present Simple", "prompt": "Complete the sentence.", "context": "Daniel has the same routine every morning. He ___ coffee before work.", "options": ["drinks", "is drinking", "drink", "is drink"], "answer": "drinks"}, {"cat": "Present Simple", "prompt": "Complete the sentence.", "context": "Laura is a nurse. She ___ at San Pedro Hospital from Monday to Friday.", "options": ["works", "is working", "work", "working"], "answer": "works"}, {"cat": "Present Simple", "prompt": "Choose the best sentence.", "context": "Camila is describing one of her personal strengths.", "options": ["I work well in teams.", "I am working well in teams right now.", "I works well in teams.", "I am work well in teams."], "answer": "I work well in teams."}, {"cat": "Present Simple", "prompt": "Complete the sentence.", "context": "My brother speaks English every day at work. He ___ English very well.", "options": ["speaks", "is speaking", "speak", "is speak"], "answer": "speaks"}, {"cat": "Present Simple", "prompt": "Complete the sentence.", "context": "They have the same transportation routine every day. They usually ___ to class by bus.", "options": ["go", "are going", "goes", "are go"], "answer": "go"}, {"cat": "Present Simple", "prompt": "Complete the sentence.", "context": "Sofía has a regular study routine. She ___ her homework after dinner.", "options": ["does", "is doing", "do", "is do"], "answer": "does"}, {"cat": "Present Simple", "prompt": "Choose the correct question.", "context": "You want to ask a classmate about a normal weekly routine.", "options": ["Do you study English on Saturdays?", "Are you studying English on Saturdays now?", "Does you study English on Saturdays?", "Do you studying English on Saturdays?"], "answer": "Do you study English on Saturdays?"}, {"cat": "Present Simple", "prompt": "Choose the correct negative sentence.", "context": "Andrés normally avoids speaking in front of large groups.", "options": ["Andrés doesn't like speaking in public.", "Andrés isn't liking speaking in public.", "Andrés don't like speaking in public.", "Andrés doesn't likes speaking in public."], "answer": "Andrés doesn't like speaking in public."}, {"cat": "Present Simple", "prompt": "Complete the sentence.", "context": "My parents have their permanent home in Pasto. They ___ there.", "options": ["live", "are living", "lives", "are live"], "answer": "live"}, {"cat": "Present Simple", "prompt": "Choose the best sentence.", "context": "This is a general fact about Camila, not an action happening now.", "options": ["Camila lives in Pasto.", "Camila is living in Pasto right now.", "Camila live in Pasto.", "Camila is live in Pasto."], "answer": "Camila lives in Pasto."}, {"cat": "Present Simple", "prompt": "Complete the sentence.", "context": "The library has the same schedule every weekday. It ___ at 8:00 a.m.", "options": ["opens", "is opening", "open", "is openning"], "answer": "opens"}, {"cat": "Present Simple", "prompt": "Choose the best sentence.", "context": "Mateo is describing his personality in general.", "options": ["I am patient and organized.", "I am being patient and organized now.", "I be patient and organized.", "I does patient and organized."], "answer": "I am patient and organized."}, {"cat": "Present Simple", "prompt": "Complete the sentence.", "context": "Valentina has a regular exercise routine. She ___ three times a week.", "options": ["exercises", "is exercising", "exercise", "is exercise"], "answer": "exercises"}, {"cat": "Present Simple", "prompt": "Choose the correct sentence.", "context": "This sentence describes a habit, not a temporary action.", "options": ["We usually eat lunch at 1:00 p.m.", "We are usually eating lunch at 1:00 p.m.", "We usually eats lunch at 1:00 p.m.", "We are eat lunch at 1:00 p.m."], "answer": "We usually eat lunch at 1:00 p.m."}, {"cat": "Present Continuous", "prompt": "Complete the sentence.", "context": "Look at the baby. The baby ___ right now.", "options": ["is sleeping", "sleeps", "sleep", "is sleep"], "answer": "is sleeping"}, {"cat": "Present Continuous", "prompt": "Complete the sentence.", "context": "Maria has her English book open and is doing an exercise now. She ___ English.", "options": ["is studying", "studies", "study", "is study"], "answer": "is studying"}, {"cat": "Present Continuous", "prompt": "Complete the sentence.", "context": "The teacher has not arrived yet. We ___ for her at the moment.", "options": ["are waiting", "wait", "is waiting", "are wait"], "answer": "are waiting"}, {"cat": "Present Continuous", "prompt": "Choose the correct question.", "context": "You call your friend and want to know what is happening at this exact moment.", "options": ["What are you doing?", "What do you do?", "What are you do?", "What do you doing?"], "answer": "What are you doing?"}, {"cat": "Present Continuous", "prompt": "Choose the correct negative sentence.", "context": "The students are silent at the moment.", "options": ["They aren't talking now.", "They don't talk now every day.", "They aren't talk now.", "They don't talking now."], "answer": "They aren't talking now."}, {"cat": "Present Continuous", "prompt": "Complete the sentence.", "context": "This week, I have a temporary project at work. I ___ on it every afternoon.", "options": ["am working", "work", "am work", "working"], "answer": "am working"}, {"cat": "Present Continuous", "prompt": "Choose the best sentence.", "context": "The teacher has a marker in her hand and is using it at this moment.", "options": ["The teacher is writing on the board.", "The teacher writes on the board every day.", "The teacher is write on the board.", "The teacher writing on the board."], "answer": "The teacher is writing on the board."}, {"cat": "Present Continuous", "prompt": "Complete the sentence.", "context": "Listen! Someone ___ at the door right now.", "options": ["is knocking", "knocks", "knock", "is knock"], "answer": "is knocking"}, {"cat": "Present Continuous", "prompt": "Complete the sentence.", "context": "It is 12:30 p.m. and my friends are at the cafeteria. They ___ lunch now.", "options": ["are having", "have", "is having", "are have"], "answer": "are having"}, {"cat": "Present Continuous", "prompt": "Choose the best sentence.", "context": "At this exact moment, I am speaking with the student next to me.", "options": ["I am talking to my classmate.", "I talk to my classmate every day.", "I am talk to my classmate.", "I talking to my classmate."], "answer": "I am talking to my classmate."}, {"cat": "Present Continuous", "prompt": "Complete the sentence.", "context": "Sara and Luis have their books open because they have an exam tomorrow. They ___ right now.", "options": ["are studying", "study", "is studying", "are study"], "answer": "are studying"}, {"cat": "Present Continuous", "prompt": "Choose the correct question.", "context": "You can hear music coming from your classmates' headphones right now.", "options": ["Are they listening to music?", "Do they listen to music every day?", "Are they listen to music?", "Do they listening to music?"], "answer": "Are they listening to music?"}, {"cat": "Present Continuous", "prompt": "Complete the sentence.", "context": "This month, Julia is temporarily staying with her aunt while her apartment is being repaired. She ___ with her aunt.", "options": ["is staying", "stays", "stay", "is stay"], "answer": "is staying"}, {"cat": "Present Continuous", "prompt": "Choose the best sentence.", "context": "Tom is on the phone at this moment.", "options": ["Tom is talking to his mother now.", "Tom talks to his mother every Sunday.", "Tom is talk to his mother now.", "Tom talking to his mother now."], "answer": "Tom is talking to his mother now."}, {"cat": "Simple or Continuous?", "prompt": "Choose the best option.", "context": "Carlos has the same work schedule every week. He ___ from Monday to Friday.", "options": ["works", "is working", "work", "is work"], "answer": "works"}, {"cat": "Simple or Continuous?", "prompt": "Choose the best option.", "context": "Carlos has his laptop open and is answering emails at this exact moment. He ___ now.", "options": ["is working", "works", "work", "is work"], "answer": "is working"}, {"cat": "Simple or Continuous?", "prompt": "Choose the best pair.", "context": "The first action is a routine. The second action is happening today.", "options": ["I usually walk to class, but today I am taking a taxi.", "I am usually walking to class, but today I take a taxi.", "I usually walks to class, but today I taking a taxi.", "I am walk to class, but today I am taking a taxi."], "answer": "I usually walk to class, but today I am taking a taxi."}, {"cat": "Simple or Continuous?", "prompt": "Choose the best sentence.", "context": "Sofía normally studies at night, but today she has an afternoon study session.", "options": ["She usually studies at night, but today she is studying in the afternoon.", "She is usually studying at night, but today she studies in the afternoon.", "She usually study at night, but today she is study in the afternoon.", "She studies now every night, but today she studying in the afternoon."], "answer": "She usually studies at night, but today she is studying in the afternoon."}, {"cat": "Simple or Continuous?", "prompt": "Which sentence describes a routine?", "context": "Choose the sentence that tells us what normally happens.", "options": ["I exercise three times a week.", "I am exercising in the gym right now.", "I am exercise three times a week.", "I exercises three times a week."], "answer": "I exercise three times a week."}, {"cat": "Simple or Continuous?", "prompt": "Which sentence describes an action happening now?", "context": "Choose the sentence that tells us what is happening at this moment.", "options": ["They are eating lunch now.", "They eat lunch at 1:00 p.m. every day.", "They are eat lunch now.", "They eating lunch every day."], "answer": "They are eating lunch now."}, {"cat": "Simple or Continuous?", "prompt": "Choose the best sentence.", "context": "Your friend asks, “Where is Pedro?” You can see Pedro speaking on his phone.", "options": ["He is talking on the phone.", "He talks on the phone every evening.", "He is talk on the phone.", "He talking on the phone."], "answer": "He is talking on the phone."}, {"cat": "Simple or Continuous?", "prompt": "Choose the best sentence.", "context": "The bus follows the same schedule every day.", "options": ["The bus leaves at 7:00 a.m.", "The bus is leaving at 7:00 a.m. right now.", "The bus leave at 7:00 a.m.", "The bus is leave at 7:00 a.m."], "answer": "The bus leaves at 7:00 a.m."}, {"cat": "Simple or Continuous?", "prompt": "Choose the best sentence.", "context": "Mateo normally plays soccer on Saturdays, but at this moment he has a textbook open.", "options": ["Mateo plays soccer on Saturdays, but he is studying now.", "Mateo is playing soccer on Saturdays, but he studies now.", "Mateo play soccer on Saturdays, but he studying now.", "Mateo is play soccer on Saturdays, but he study now."], "answer": "Mateo plays soccer on Saturdays, but he is studying now."}, {"cat": "Simple or Continuous?", "prompt": "Choose the best sentence.", "context": "Ana has the same habit every night before she sleeps.", "options": ["Ana reads before bed every night.", "Ana is reading before bed every night now.", "Ana read before bed every night.", "Ana is read before bed every night."], "answer": "Ana reads before bed every night."}, {"cat": "Simple or Continuous?", "prompt": "Choose the best sentence.", "context": "The students are in the computer room at this moment and their screens are on.", "options": ["They are using the computers now.", "They use the computers every morning.", "They using the computers now.", "They are use the computers now."], "answer": "They are using the computers now."}, {"cat": "Simple or Continuous?", "prompt": "Choose the best sentence.", "context": "Lucía usually works in the office, but this week she is doing her job from home.", "options": ["Lucía usually works in the office, but this week she is working from home.", "Lucía is usually working in the office, but this week she works from home.", "Lucía usually work in the office, but this week she working from home.", "Lucía works from home every week, but this week she work in the office."], "answer": "Lucía usually works in the office, but this week she is working from home."}, {"cat": "Simple or Continuous?", "prompt": "Choose the best sentence.", "context": "My father has a regular breakfast habit, but today he is in a hurry.", "options": ["He usually eats breakfast at home, but today he is eating in the car.", "He is usually eating breakfast at home, but today he eats in the car.", "He usually eat breakfast at home, but today he eating in the car.", "He eats breakfast in the car every day, but today he is eat at home."], "answer": "He usually eats breakfast at home, but today he is eating in the car."}, {"cat": "Simple or Continuous?", "prompt": "Choose the best option.", "context": "Paula normally wears glasses, but today she has contact lenses on.", "options": ["Paula usually wears glasses, but today she is wearing contact lenses.", "Paula is usually wearing glasses, but today she wears contact lenses.", "Paula usually wear glasses, but today she wearing contact lenses.", "Paula wears contact lenses every day, but today she is wear glasses."], "answer": "Paula usually wears glasses, but today she is wearing contact lenses."}, {"cat": "Be the Teacher", "prompt": "Choose the correct version.", "context": "The original sentence is: “She work well in teams.”", "options": ["She works well in teams.", "She is working well in teams every day.", "She work well in teams.", "She does works well in teams."], "answer": "She works well in teams."}, {"cat": "Be the Teacher", "prompt": "Choose the correct version.", "context": "The original sentence is: “He don't like noisy places.”", "options": ["He doesn't like noisy places.", "He isn't liking noisy places.", "He don't likes noisy places.", "He doesn't likes noisy places."], "answer": "He doesn't like noisy places."}, {"cat": "Be the Teacher", "prompt": "Choose the correct version.", "context": "The original sentence is: “I am study for my exam right now.”", "options": ["I am studying for my exam right now.", "I study for my exam right now every day.", "I am studies for my exam right now.", "I studying for my exam right now."], "answer": "I am studying for my exam right now."}, {"cat": "Be the Teacher", "prompt": "Choose the correct sentence.", "context": "The action is a routine that happens every Saturday.", "options": ["We play soccer every Saturday.", "We are playing soccer every Saturday.", "We plays soccer every Saturday.", "We are play soccer every Saturday."], "answer": "We play soccer every Saturday."}, {"cat": "Be the Teacher", "prompt": "Choose the correct sentence.", "context": "The action is happening at this exact moment.", "options": ["She is talking to the teacher now.", "She talks to the teacher every Monday.", "She talking to the teacher now.", "She is talk to the teacher now."], "answer": "She is talking to the teacher now."}, {"cat": "Be the Teacher", "prompt": "Choose the correct question.", "context": "You want to ask whether English is part of her normal routine.", "options": ["Does she study English?", "Is she studying English right now?", "Does she studies English?", "Do she study English?"], "answer": "Does she study English?"}, {"cat": "Be the Teacher", "prompt": "Choose the correct question.", "context": "You want to know what they are doing at this moment.", "options": ["Are they working now?", "Do they work every day?", "Are they work now?", "Do they working now?"], "answer": "Are they working now?"}, {"cat": "Be the Teacher", "prompt": "Choose the best correction.", "context": "The original sentence is: “I am usually drinking coffee every morning.” It describes a routine.", "options": ["I usually drink coffee every morning.", "I am drinking coffee right now.", "I usually am drinking coffee every morning.", "I usually drinks coffee every morning."], "answer": "I usually drink coffee every morning."}, {"cat": "Be the Teacher", "prompt": "Choose the correct version.", "context": "The original sentence is: “My friends is watching a movie now.”", "options": ["My friends are watching a movie now.", "My friends watch a movie now every day.", "My friends is watch a movie now.", "My friends are watch a movie now."], "answer": "My friends are watching a movie now."}, {"cat": "Be the Teacher", "prompt": "Choose the correct question.", "context": "You want to ask about a person's normal wake-up time.", "options": ["What time do you get up?", "What time are you getting up right now?", "What time does you get up?", "What time do you getting up?"], "answer": "What time do you get up?"}, {"cat": "Be the Teacher", "prompt": "Choose the correct negative sentence.", "context": "At this moment, Elena is not using her phone.", "options": ["Elena isn't using her phone now.", "Elena doesn't use her phone now every day.", "Elena isn't use her phone now.", "Elena doesn't using her phone now."], "answer": "Elena isn't using her phone now."}, {"cat": "Be the Teacher", "prompt": "Choose the correct negative sentence.", "context": "Tom never drinks coffee. This is his normal habit.", "options": ["Tom doesn't drink coffee.", "Tom isn't drinking coffee every day.", "Tom don't drinks coffee.", "Tom doesn't drinks coffee."], "answer": "Tom doesn't drink coffee."}, {"cat": "Be the Teacher", "prompt": "Choose the correct sentence.", "context": "The original sentence is: “Does your sister works on Fridays?”", "options": ["Does your sister work on Fridays?", "Is your sister working on Fridays every week?", "Does your sister works on Fridays?", "Do your sister work on Fridays?"], "answer": "Does your sister work on Fridays?"}, {"cat": "Be the Teacher", "prompt": "Choose the correct sentence.", "context": "The original sentence is: “We is waiting for the bus now.”", "options": ["We are waiting for the bus now.", "We wait for the bus now every day.", "We is wait for the bus now.", "We are wait for the bus now."], "answer": "We are waiting for the bus now."}];
+const EXAM_SIZE = 30;
+const UNLOCK_CODE = "1991";
+let quiz=[],current=0,score=0,selected=null,stats={},examActive=false,locked=false,questionPenalized=false;
+let initialViewportWidth = window.innerWidth;
+let resizeTimer=null;
+
+function shuffle(a){a=[...a];for(let i=a.length-1;i>0;i--){let j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a}
+function makeQuiz(){
+  const groups={};
+  bank.forEach(q=>(groups[q.cat]??=[]).push(q));
+  const plan={"Present Simple":8,"Present Continuous":8,"Simple or Continuous?":8,"Be the Teacher":6};
+  let selectedQs=[];
+  Object.entries(plan).forEach(([cat,n])=>selectedQs.push(...shuffle(groups[cat]).slice(0,n)));
+  return shuffle(selectedQs);
+}
+function startQuiz(){
+  quiz=makeQuiz(); current=0; score=0; selected=null; stats={}; examActive=true; locked=false; questionPenalized=false; document.body.classList.add("exam-running");
+  quiz.forEach(q=>{if(!stats[q.cat])stats[q.cat]={correct:0,total:0};stats[q.cat].total++});
+  document.getElementById("start").style.display="none";
+  document.getElementById("result").style.display="none";
+  document.getElementById("quiz").style.display="block";
+  initialViewportWidth=window.innerWidth;
+  render();
+}
+function render(){
+  if(current>=quiz.length) return finish();
+  questionPenalized=false; selected=null;
+  const x=quiz[current];
+  document.getElementById("cat").textContent=x.cat;
+  document.getElementById("q").textContent=x.prompt;
+  document.getElementById("ctx").textContent=x.context;
+  const opts=document.getElementById("opts"); opts.innerHTML="";
+  shuffle(x.options).forEach(t=>{
+    const b=document.createElement("button");
+    b.className="opt"; b.textContent=t; b.dataset.ok=(t===x.answer)?"1":"0";
+    b.onclick=()=>{ if(locked) return; document.querySelectorAll(".opt").forEach(z=>z.classList.remove("sel")); b.classList.add("sel"); selected=b; document.getElementById("check").disabled=false; };
+    opts.appendChild(b);
+  });
+  const fb=document.getElementById("feedback"); fb.className="feedback"; fb.textContent="";
+  const checkBtn=document.getElementById("check");
+  const nextBtn=document.getElementById("next");
+  checkBtn.disabled=true;
+  checkBtn.style.display="inline-block";
+  nextBtn.style.display="none";
+  nextBtn.textContent=current===quiz.length-1?"Finish":"Next";
+  document.getElementById("counter").textContent=`Question ${current+1} of ${quiz.length}`;
+  document.getElementById("live").textContent=`Score: ${score}`;
+  document.getElementById("bar").style.width=`${(current/quiz.length)*100}%`;
+}
+function checkAnswer(){
+  if(!selected || locked) return;
+  const x=quiz[current], ok=selected.dataset.ok==="1";
+  document.querySelectorAll(".opt").forEach(z=>z.disabled=true);
+
+  const fb=document.getElementById("feedback");
+  if(ok){
+    score++;
+    stats[x.cat].correct++;
+    fb.className="feedback ok";
+    fb.textContent="✓ Correct!";
+  } else {
+    fb.className="feedback bad";
+    fb.textContent="✗ Incorrect.";
+  }
+
+  document.getElementById("live").textContent=`Score: ${score}`;
+
+  const checkBtn=document.getElementById("check");
+  const nextBtn=document.getElementById("next");
+  checkBtn.disabled=true;
+  checkBtn.style.display="none";
+  nextBtn.style.display="inline-block";
+}
+
+function nextQuestion(){
+  if(locked) return;
+  current++;
+  if(current>=quiz.length) finish();
+  else render();
+}
+function penalizeCurrentQuestion(){
+  if(!examActive || current>=quiz.length || questionPenalized) return;
+  questionPenalized=true;
+}
+function lockExam(reason){
+  if(!examActive || locked || current>=quiz.length) return;
+  penalizeCurrentQuestion();
+  locked=true;
+  document.getElementById("lockReason").textContent=reason;
+  document.getElementById("overlay").style.display="flex";
+  document.getElementById("unlockCode").value="";
+  setTimeout(()=>document.getElementById("unlockCode").focus(),100);
+}
+function unlockExam(){
+  const code=document.getElementById("unlockCode").value;
+  if(code!==UNLOCK_CODE){document.getElementById("unlockCode").value="";document.getElementById("unlockCode").placeholder="Incorrect code";return}
+  locked=false;
+  document.getElementById("overlay").style.display="none";
+  // Security event makes this question incorrect and moves on.
+  current++;
+  if(current>=quiz.length) finish(); else render();
+}
+function finish(){
+  examActive=false; locked=false; document.body.classList.remove("exam-running","security-obscure");
+  document.getElementById("quiz").style.display="none";
+  document.getElementById("overlay").style.display="none";
+  document.getElementById("result").style.display="block";
+  const p=Math.round(score/quiz.length*100), g=(1+p/100*4).toFixed(1);
+  document.getElementById("pct").textContent=p+"%";
+  document.getElementById("grade").textContent=g+" / 5.0";
+  if(p>=90){title.textContent="Excellent understanding!";msg.textContent="You clearly understand Present Simple and Present Continuous."}
+  else if(p>=75){title.textContent="Good job!";msg.textContent="You understand the main difference. Review a few structures and time expressions."}
+  else if(p>=60){title.textContent="Almost there!";msg.textContent="You need more practice with routines versus actions happening now."}
+  else{title.textContent="Review needed";msg.textContent="Focus on meaning and sentence structure before trying again."}
+  const bd=document.getElementById("breakdown"); bd.innerHTML="";
+  Object.entries(stats).forEach(([k,v])=>{
+    const d=document.createElement("div"); d.className="stat";
+    d.innerHTML=`<b>${k}</b><br><span>${v.correct} / ${v.total} correct · ${Math.round(v.correct/v.total*100)}%</span>`;
+    bd.appendChild(d);
+  });
+}
+
+
+// Strong anti-copy / clipboard protection.
+document.addEventListener("copy", e => {
+  if(!examActive) return;
+  e.preventDefault();
+  try { e.clipboardData.setData("text/plain", "Copying is disabled during this evaluation."); } catch(_) {}
+  lockExam("A copy attempt was detected.");
+}, true);
+
+document.addEventListener("cut", e => {
+  if(!examActive) return;
+  e.preventDefault();
+  lockExam("A cut attempt was detected.");
+}, true);
+
+document.addEventListener("paste", e => {
+  if(!examActive) return;
+  e.preventDefault();
+  lockExam("A paste attempt was detected.");
+}, true);
+
+// Detect common desktop screenshot keys where the browser exposes them.
+// Note: browsers/operating systems do not expose every screenshot action.
+document.addEventListener("keydown", e => {
+  if(!examActive) return;
+  const key = (e.key || "").toLowerCase();
+  const code = e.code || "";
+  const screenshotCombo =
+    key === "printscreen" ||
+    code === "PrintScreen" ||
+    (e.metaKey && e.shiftKey && ["3","4","5"].includes(e.key)) ||
+    (e.ctrlKey && e.shiftKey && ["s","x"].includes(key));
+  if(screenshotCombo){
+    e.preventDefault();
+    document.body.classList.add("security-obscure");
+    setTimeout(()=>document.body.classList.remove("security-obscure"),900);
+    lockExam("A detectable screenshot or screen-capture shortcut was detected.");
+  }
+}, true);
+
+// Losing browser focus is treated as a security event during the exam.
+// A small delay reduces accidental false positives from harmless UI interactions.
+let focusLossTimer = null;
+window.addEventListener("blur", () => {
+  if(!examActive || locked) return;
+  clearTimeout(focusLossTimer);
+  document.body.classList.add("security-obscure");
+  focusLossTimer = setTimeout(() => {
+    if(examActive && !locked) lockExam("The evaluation window lost focus or another application was activated.");
+    document.body.classList.remove("security-obscure");
+  }, 450);
+}, true);
+
+window.addEventListener("focus", () => {
+  clearTimeout(focusLossTimer);
+  document.body.classList.remove("security-obscure");
+}, true);
+
+// Block browser print flows.
+window.addEventListener("beforeprint", () => {
+  if(examActive) lockExam("Printing or print-preview was detected.");
+});
+
+// Security catchers: conservative to avoid false automatic locks.
+document.addEventListener("visibilitychange",()=>{if(document.hidden) lockExam("You left or hid the evaluation tab.")});
+window.addEventListener("pagehide",()=>{if(examActive) lockExam("The evaluation page was left.")});
+
+["contextmenu"].forEach(ev=>document.addEventListener(ev,e=>{
+  if(examActive){e.preventDefault();lockExam("The context menu was detected.")}
+}));
+
+document.addEventListener("keydown",e=>{
+  if(!examActive) return;
+  const k=e.key.toLowerCase();
+  const blocked =
+    e.key==="F12" || e.key==="PrintScreen" || e.code==="PrintScreen" ||
+    (e.ctrlKey && ["c","v","x","u","s","p"].includes(k)) ||
+    (e.ctrlKey && e.shiftKey && ["i","j","c"].includes(k)) ||
+    (e.metaKey && ["c","v","x","u","s","p"].includes(k));
+  if(blocked){e.preventDefault();lockExam("A blocked keyboard shortcut was detected.")}
+});
+
+// Conservative split-screen / drastic resize catcher.
+// Only activates on non-mobile screens after the exam has started.
+window.addEventListener("resize",()=>{
+  if(!examActive || locked || window.innerWidth<700) return;
+  clearTimeout(resizeTimer);
+  resizeTimer=setTimeout(()=>{
+    if(window.innerWidth < initialViewportWidth*0.62) lockExam("A major window-size change or split-screen layout was detected.");
+  },700);
+});
+
+// Prevent drag/select tricks during exam
+document.addEventListener("selectstart",e=>{if(examActive)e.preventDefault()});
+</script>
+</body>
+</html>
